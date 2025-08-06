@@ -1,0 +1,15 @@
+.profile-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0d6efd;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.table th {
+  width: 160px;
+  color: #555;
+  text-align: start;
+  vertical-align: top;
+}

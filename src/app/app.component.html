@@ -1,0 +1,10 @@
+<div dir="rtl">
+    <app-navbar *ngIf="!isAuthRoute()"></app-navbar>
+    <div class="d-flex">
+    <app-sidebar *ngIf="!isAuthRoute()"></app-sidebar>
+
+  <main class="content flex-grow-1 p-5 rounded">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+</div>

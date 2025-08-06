@@ -1,0 +1,8 @@
+.table td, .table th {
+  vertical-align: middle;
+}
+
+img.rounded-circle {
+  object-fit: cover;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+@import '~bootstrap/dist/css/bootstrap.min.css';
+@import '~bootstrap-icons/font/bootstrap-icons.css';
+
+
+body {
+    background-color: #FDFDFD !important;
+}
+
+/* to prevent bootstrap use own font*/
+body, h1, h2, h3, h4, h5, h6, p, a {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+/* to prevent bootstrap use own font*/
+.navbar, .btn, .form-control {
+    font-family: 'Cairo', sans-serif !important;
+}
+.nav-link.active {
+  font-weight: bold;
+  color: #0d6efd !important;
+}
+
+html, body, app-root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}

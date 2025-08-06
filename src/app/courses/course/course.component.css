@@ -1,0 +1,17 @@
+.object-cover {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+h2, h5 {
+  font-family: 'Cairo', sans-serif;
+}
+
+.card {
+  background-color: #fefefe;
+}
+
+.btn {
+  min-width: 120px;
+}

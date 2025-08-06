@@ -1,0 +1,63 @@
+<div style="margin-top: 200px;" *ngIf="isLoading">
+  <app-loading-spinner></app-loading-spinner>
+</div>
+<div class="container my-5" *ngIf="!isLoading">
+  <div class="card shadow-lg border-0 rounded-4 p-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4 text-center">
+        <img [src]="teacher?.user?.image" alt="Teacher Photo" class="profile-img mb-3" />
+        <h4 class="text-primary fw-bold">{{ teacher?.user?.username }}</h4>
+        <span class="badge bg-success">{{ teacher.status }}</span>
+        <p class="text-muted mt-2">{{ teacher.degree }}</p>
+      </div>
+
+      <div class="col-md-8">
+        <table class="table table-borderless">
+          <tbody>
+            <tr>
+              <th>البريد الإلكتروني:</th>
+              <td>{{ teacher?.user?.email }}</td>
+            </tr>
+            <tr>
+              <th>رقم الهاتف:</th>
+              <td>{{ teacher?.user?.contact_info }}</td>
+            </tr>
+            <tr>
+              <th>التخصص:</th>
+              <td>{{ teacher.spiciallization }}</td>
+            </tr>
+            <tr>
+              <th>الجنس:</th>
+              <td>{{ teacher.gender }}</td>
+            </tr>
+            <tr>
+              <th>الخبرة:</th>
+              <td>{{ teacher.experience_years }} سنوات</td>
+            </tr>
+            <tr>
+              <th>عدد المواد:</th>
+              <td>{{ teacher.coursesCount }}</td>
+            </tr>
+            <tr>
+              <th>تاريخ الانضمام:</th>
+              <td>{{ teacher.created_at | date:'yyyy-MM-dd' }}</td>
+            </tr>
+            <tr>
+              <th>آخر دخول:</th>
+              <td>{{ teacher.lastLogin | date:'yyyy-MM-dd HH:mm' }}</td>
+            </tr>
+            <tr>
+              <th>العنوان:</th>
+              <td>{{ teacher.address }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-4">
+          <button class="btn btn-outline-primary ms-2"><i class="bi bi-pencil"></i> تعديل البيانات</button>
+          <a routerLink="/teachers" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> العودة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

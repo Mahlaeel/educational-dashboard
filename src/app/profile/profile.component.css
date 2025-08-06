@@ -1,0 +1,27 @@
+.logo-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid #007bff;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.institute-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 16px;
+}
+
+.info-list .list-group-item {
+  font-size: 16px;
+  border: none;
+  padding: 0.75rem 0;
+}
+
+.map-container {
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}

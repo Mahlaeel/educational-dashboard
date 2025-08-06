@@ -1,0 +1,37 @@
+<div class="login-wrapper">
+  <div class="background-wave"></div>
+
+  <div class="form-container">
+    <div class="card shadow-lg p-4">
+      <h2 class="text-center mb-4 text-primary">تسجيل الدخول الخاص بالمعهد</h2>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label>البريدر الاكتروني</label>
+          <input formControlName="email" type="email" class="form-control" />
+          <small class="text-danger" *ngIf="submitted && f['email'].errors">
+            <span *ngIf="f['email'].errors['required']">Email is required.</span>
+            <span *ngIf="f['email'].errors['email']">Invalid email address.</span>
+          </small>
+        </div>
+
+        <div class="mb-3">
+          <label>كلمة المرور</label>
+          <input formControlName="password" type="password" class="form-control" />
+          <small class="text-danger" *ngIf="submitted && f['password'].errors">
+            Password is required.
+          </small>
+        </div>
+
+        <div class="mb-3">
+          <label> رمز المعهد</label>
+          <input formControlName="tenantKey" type="text" class="form-control" />
+          <small class="text-danger" *ngIf="submitted && f['tenantKey'].errors">
+            tenantKey is required.
+          </small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">تسجيل االدخول</button>
+      </form>
+    </div>
+  </div>
+</div>

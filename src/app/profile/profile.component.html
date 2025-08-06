@@ -1,0 +1,48 @@
+<div class="container py-5">
+  <div class="card shadow-lg rounded-4 p-4 institute-card">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <img [src]="institute.logo" class="logo-img" alt="شعار المعهد" />
+      <h2 class="fw-bold text-primary mt-3">{{ institute.name }}</h2>
+      <p class="text-muted">{{ institute.description }}</p>
+    </div>
+
+    <!-- Institute Info -->
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <ul class="list-group list-group-flush info-list">
+          <li class="list-group-item">
+            <i class="bi bi-geo-alt-fill text-primary me-2"></i> {{ institute.address }}
+          </li>
+          <li class="list-group-item">
+            <i class="bi bi-envelope-fill text-primary me-2"></i> {{ institute.email }}
+          </li>
+          <li class="list-group-item">
+            <i class="bi bi-telephone-fill text-primary me-2"></i> {{ institute.phone }}
+          </li>
+          <li class="list-group-item">
+            <i class="bi bi-clock-fill text-primary me-2"></i> {{ institute.workingHours }}
+          </li>
+          <li class="list-group-item">
+            <i class="bi bi-globe text-primary me-2"></i>
+            <a [href]="institute.website" target="_blank">{{ institute.website }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Map -->
+      <div class="col-md-6">
+        <div class="map-container shadow-sm rounded mt-3 mt-md-0">
+          <!-- <leaflet
+            [options]="mapOptions"
+            [layers]="layers"
+            style="height: 300px; width: 100%;"
+          ></leaflet> -->
+
+            <div id="map" style="height: 300px; width: 100%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

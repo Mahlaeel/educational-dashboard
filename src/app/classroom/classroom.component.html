@@ -1,0 +1,113 @@
+<div class="container py-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">إدارة القاعات الدراسية</h5>
+      <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#addClassroomModal">
+        <i class="bi bi-plus"></i> إضافة قاعة
+      </button>
+    </div>
+
+    <div class="card-body">
+      <table id="classroomsTable" class="table table-bordered table-hover text-center">
+        <thead class="table-primary">
+          <tr>
+            <th>#</th>
+            <th>اسم القاعة</th>
+            <th>السعة</th>
+            <th>عدد المحاضرات</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of classrooms; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.capacity }}</td>
+            <td>{{ c.lecturesCount }}</td>
+            <td>
+              <button class="btn btn-outline-danger btn-sm" (click)="deleteClassroom(i)">
+                <i class="bi bi-trash"></i>
+              </button>
+              <button class="btn btn-outline-info btn-sm me-1"  data-bs-toggle="modal"
+  data-bs-target="#scheduleModal" (click)="showSchedule(c)">
+                <i class="bi bi-clock-history"></i> عرض الأوقات
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal لإضافة قاعة -->
+<div class="modal fade" id="addClassroomModal" tabindex="-1" aria-labelledby="addClassroomModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <form (ngSubmit)="addClassroom()">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="addClassroomModalLabel">إضافة قاعة جديدة</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">اسم القاعة</label>
+            <input type="text" class="form-control" [(ngModel)]="newClassroom.name" name="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">السعة</label>
+            <input type="number" class="form-control" [(ngModel)]="newClassroom.capacity" name="capacity" required>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">إضافة</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+<!-- Modal: جدول الأوقات -->
+<div class="modal fade" id="scheduleModal" tabindex="-1" aria-labelledby="scheduleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          جدول الأوقات - {{ selectedRoomName }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered text-center">
+          <thead class="table-light">
+            <tr>
+              <th>اليوم</th>
+              <th>الوقت</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let slot of selectedSchedule">
+              <td>{{ slot.day }}</td>
+              <td>{{ slot.time }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'bg-success': slot.status === 'متاحة',
+                    'bg-danger': slot.status === 'مشغولة'
+                  }">
+                  {{ slot.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

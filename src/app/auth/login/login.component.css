@@ -1,0 +1,41 @@
+/* يغطي الصفحة كاملة */
+.login-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(to right, #007bff, #00bcd4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1;
+}
+
+/* حاوية النموذج */
+.form-container {
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* البطاقة */
+.card {
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* الموجة السفلية */
+.background-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  background: url('https://www.svgrepo.com/show/14425/wave.svg') no-repeat;
+  background-size: cover;
+  opacity: 0.15;
+  z-index: 0;
+}

@@ -1,0 +1,73 @@
+<div style="margin-top: 200px;" *ngIf="isLoading">
+  <app-loading-spinner></app-loading-spinner>
+</div>
+<div class="container my-4" *ngIf="!isLoading">
+  <div class="card border-0 shadow rounded-4">
+    <!-- رأس البطاقة مع صورة الطالب -->
+    <div class="card-header bg-primary text-white d-flex align-items-center student-header">
+      <img [src]="student.profileImage || 'assets/default-avatar.png'" alt="صورة الطالب" class="student-image" />
+      <div class="me-3">
+        <h5 class="mb-1">{{ student.name }}</h5>
+        <p class="mb-0 text-white-50">رقم الطالب: {{ student.studentNumber }}</p>
+      </div>
+    </div>
+
+    <!-- جسم البطاقة -->
+    <div class="card-body px-4 py-4">
+      <!-- المعلومات الأساسية -->
+      <div class="row student-section">
+        <div class="col-md-6 student-info-box">
+          <label>البريد الإلكتروني:</label>
+          <p>{{ student.email }}</p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>الصف / المرحلة:</label>
+          <p>{{ student.level }}</p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>الشعبة:</label>
+          <p>{{ student.section }}</p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>الحالة الأكاديمية:</label>
+          <p>
+            <span class="badge"
+              [ngClass]="{
+                'bg-success': student.status === 'منتظم',
+                'bg-warning text-dark': student.status === 'متعثر',
+                'bg-danger': student.status === 'موقوف'
+              }">
+              {{ student.status }}
+            </span>
+          </p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>عدد الغيابات:</label>
+          <p>{{ student.absences }}</p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>المعدل التراكمي:</label>
+          <p>{{ student.gpa }}</p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>اسم ولي الأمر:</label>
+          <p>{{ student.guardian.name }}</p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>هاتف ولي الأمر:</label>
+          <p>{{ student.guardian.phone }}</p>
+        </div>
+        <div class="col-md-6 student-info-box">
+          <label>تاريخ التسجيل:</label>
+          <p>{{ student.registeredAt }}</p>
+        </div>
+      </div>
+
+      <div class="text-end mt-4">
+        <a routerLink="/students" class="btn btn-outline-primary rounded-pill px-4">
+          ← العودة إلى قائمة الطلاب
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

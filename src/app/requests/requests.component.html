@@ -1,0 +1,52 @@
+<div style="margin-top: 200px;" *ngIf="isLoading">
+  <app-loading-spinner></app-loading-spinner>
+</div>
+<div class="container py-4" *ngIf="!isLoading">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">إدارة الطلبات الواردة</h5>
+    </div>
+    <div class="card-body">
+      <table id="requestsTable" class="table table-bordered table-hover">
+        <thead class="table-primary text-center">
+          <tr>
+            <th>#</th>
+            <th>اسم الطالب</th>
+            <th>نوع الطلب</th>
+            <th>تاريخ الإرسال</th>
+            <th>الحالة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let req of requests; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ req.studentName }}</td>
+            <td>{{ req.type }}</td>
+            <td>{{ req.date }}</td>
+            <td>
+              <span [ngClass]="{
+                'badge bg-warning text-dark': req.status === 'قيد المراجعة',
+                'badge bg-success': req.status === 'مقبول',
+                'badge bg-danger': req.status === 'مرفوض'
+              }">
+                {{ req.status }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-outline-info btn-sm me-1">
+                <i class="bi bi-eye"></i> عرض
+              </button>
+              <button class="btn btn-outline-success btn-sm me-1" (click)="changeStatus(req?.id, 'مقبول')">
+                <i class="bi bi-check-circle"></i>
+              </button>
+              <button class="btn btn-outline-danger btn-sm" (click)="changeStatus(req.id, 'مرفوض')">
+                <i class="bi bi-x-circle"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

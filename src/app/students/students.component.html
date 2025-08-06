@@ -1,0 +1,130 @@
+<div style="margin-top: 200px;" *ngIf="isLoading">
+  <app-loading-spinner></app-loading-spinner>
+</div>
+<div class="container py-4" *ngIf="!isLoading">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">إدارة الطلاب</h5>
+      <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+        <i class="bi bi-person-plus"></i> إضافة طالب
+      </button>
+    </div>
+
+    <div class="card-body">
+      <table id="studentsTable" class="table table-bordered table-hover text-center">
+        <thead class="table-primary">
+          <tr>
+            <th>#</th>
+            <th>اسم المستخدم</th>
+            <th>الاسم الأول</th>
+            <th>اسم العائلة</th>
+            <th>معلومات الاتصال</th>
+            <th>الدورات</th>
+            <th>الجنس</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students">
+            <td>{{ student?.id }}</td>
+            <td>{{ student?.user.username }}</td>
+            <td>{{ student.first_name }}</td>
+            <td>{{ student.last_name }}</td>
+            <td>{{ student?.user.contactinfo }}</td>
+            <td>{{ '' }}</td>
+            <td>
+              <span class="badge"
+                [ngClass]="{
+                  'bg-primary': student?.gender=== 'male',
+                  'bg-danger': student?.gender === 'female'
+                }">
+                {{ student?.gender }}
+              </span>
+            </td>
+            <td>
+              <a class="btn btn-outline-primary btn-sm ms-1" routerLink="/student/{{student?.id}}">
+                <i class="bi bi-eye"></i>
+              </a>
+              <button class="btn btn-outline-danger btn-sm" (click)="deleteStudent(student?.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: إضافة طالب -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="addStudentModalLabel">إضافة طالب جديد</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">الاسم الأول</label>
+              <input type="text" class="form-control" formControlName="first_name" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">الاسم الأخير</label>
+              <input type="text" class="form-control" formControlName="last_name" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">اسم المستخدم</label>
+              <input type="text" class="form-control" formControlName="username" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input type="email" class="form-control" formControlName="email" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">كلمة المرور</label>
+              <input type="password" class="form-control" formControlName="password" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">الجنس</label>
+              <select class="form-select" formControlName="gender">
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">تاريخ الميلاد</label>
+              <input type="date" class="form-control" formControlName="birthdate" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">العنوان</label>
+              <input type="text" class="form-control" formControlName="address" />
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">الاهتمامات</label>
+              <textarea class="form-control" rows="2" formControlName="interest"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success" [disabled]="studentForm.invalid">
+            <i class="bi bi-check-circle"></i> حفظ الطالب
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

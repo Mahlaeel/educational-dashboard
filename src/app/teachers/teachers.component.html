@@ -1,0 +1,90 @@
+<div style="margin-top: 200px;" *ngIf="isLoading">
+  <app-loading-spinner></app-loading-spinner>
+</div>
+<div class="container my-4" *ngIf="!isLoading">
+  <div class="card border-0 shadow rounded-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top-4 px-4 py-3">
+      <h5 class="mb-0"><i class="bi bi-person-badge-fill me-2"></i> إدارة الأساتذة</h5>
+      <button class="btn btn-light btn-sm"  data-bs-toggle="modal" data-bs-target="#addTeacherModal"><i class="bi bi-plus-circle"></i> إضافة أستاذ</button>
+    </div>
+    <div class="modal fade" id="addTeacherModal" tabindex="-1" aria-labelledby="addTeacherModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <form (ngSubmit)="addTeacher()" #teacherForm="ngForm">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="addTeacherModalLabel">إضافة أستاذ جديد</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+
+        <div class="modal-body row g-3 px-4">
+          <div class="col-md-6">
+            <label class="form-label">الاسم الكامل</label>
+            <input type="text" class="form-control" name="name" [(ngModel)]="newTeacher.name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-control" name="email" [(ngModel)]="newTeacher.email" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">رقم الجوال</label>
+            <input type="text" class="form-control" name="phone" [(ngModel)]="newTeacher.photo" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">التخصص</label>
+            <input type="text" class="form-control" name="specialization" [(ngModel)]="newTeacher.subject" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">الدرجة العلمية</label>
+            <select class="form-select" name="degree" [(ngModel)]="newTeacher.phone" required>
+              <option value="بكالوريوس">بكالوريوس</option>
+              <option value="ماجستير">ماجستير</option>
+              <option value="دكتوراه">دكتوراه</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer px-4">
+          <button type="submit" class="btn btn-success" [disabled]="!teacherForm.valid">
+            <i class="bi bi-check-circle"></i> إضافة
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+    <div class="card-body p-4">
+      <div class="table-responsive">
+        <table id="teachersTable" class="table table-striped table-bordered" style="width:100%">
+          <thead class="table-primary text-center">
+            <tr>
+              <th>الصورة</th>
+              <th>الاسم</th>
+              <th>البريد الإلكتروني</th>
+              <th>التخصص</th>
+              <th>الهاتف</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let teacher of teachers">
+              <td class="text-center">
+                <img [src]="teacher.photo" alt="avatar" class="rounded-circle border border-primary" width="48" height="48">
+              </td>
+              <td>{{ teacher?.user.username }}</td>
+              <td>{{ teacher?.user.email }}</td>
+              <td>{{ teacher?.spiciallization }}</td>
+              <td>{{ teacher?.user.contact_info }}</td>
+              <td class="text-center">
+                <a class="btn btn-sm btn-outline-primary me-1" routerLink="/teacher/{{ teacher.id }}"><i class="bi bi-eye"></i></a>
+                <a class="btn btn-sm btn-outline-success me-1"><i class="bi bi-pencil"></i></a>
+                <a class="btn btn-sm btn-outline-danger me-1"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

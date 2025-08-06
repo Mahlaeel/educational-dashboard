@@ -1,0 +1,57 @@
+<!-- teacher-attendance.component.html -->
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">تسجيل الحضور</h2>
+    <div class="text-end">
+      <div class="fw-bold mb-2">
+        👨‍🏫 الأستاذ: {{ currentUser?.username }}
+      </div>
+      <button class="btn btn-outline-danger btn-sm" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i> تسجيل الخروج
+      </button>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="lecture" class="form-label">اختر المحاضرة:</label>
+    <select class="form-select" [(ngModel)]="selectedLectureId" (change)="loadStudents()">
+      <option *ngFor="let lecture of lectures" [value]="lecture.id">
+        {{ lecture.course_name }} - {{ lecture.date }}
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="students.length">
+    <table class="table table-bordered mt-3">
+      <thead class="table-light">
+        <tr>
+          <th>اسم الطالب</th>
+          <th>الحالة</th>
+          <th>ملاحظات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students">
+          <td>{{ student.name }}</td>
+          <td>
+            <select [(ngModel)]="attendance[student.id].status" class="form-select">
+              <option value="present">✅ حاضر</option>
+              <option value="absent">❌ غائب</option>
+            </select>
+          </td>
+          <td>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="attendance[student.id].note"
+              placeholder="ملاحظة اختيارية"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="btn btn-primary mt-3" (click)="submitAttendance()">حفظ الحضور</button>
+  </div>
+</div>
